@@ -9,6 +9,7 @@ struct SettingsView: View {
     @AppStorage("musicApp") private var musicApp = Shortcut.defaultMusicApp
     @AppStorage("widget") private var widget = WidgetKind.office.rawValue
     @AppStorage(ClipboardHistory.defaultsKey) private var clipboardHistory = true
+    @AppStorage(OpenTab.settingKey) private var openTab = OpenTab.last.rawValue
     @State private var loginStatus = SMAppService.mainApp.status
     @State private var loginError: String?
 
@@ -35,7 +36,7 @@ struct SettingsView: View {
                     Picker("Widget", selection: $widget) {
                         ForEach(WidgetKind.allCases, id: \.self) { Text($0.label).tag($0.rawValue) }
                     }
-                    .pickerStyle(.segmented)
+                    .pickerStyle(.menu)
                     .labelsHidden()
                     .fixedSize()
                 }
@@ -44,6 +45,18 @@ struct SettingsView: View {
                 .onChange(of: widget) { _, value in
                     if value == WidgetKind.weather.rawValue { WeatherModel.shared.requestPermission() }
                 }
+                Divider()
+                HStack {
+                    Text("Open to")
+                    Spacer()
+                    Picker("Open to", selection: $openTab) {
+                        Text(OpenTab.last.label).tag(OpenTab.last.rawValue)
+                        Divider()
+                        ForEach(OpenTab.allCases.dropFirst(), id: \.self) { Text($0.label).tag($0.rawValue) }
+                    }
+                    .pickerStyle(.menu).labelsHidden().fixedSize()
+                }
+                .frame(height: 44)
                 Divider()
                 loginRow.padding(.vertical, 12)
                 Divider()

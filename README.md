@@ -169,10 +169,11 @@ Builds are ad-hoc signed, so macOS may ask again after you rebuild.
 
 ## Settings
 
-<img src="Resources/readme/feature-settings-dark.png" alt="The Notch Settings window with Panel and General cards, including the Clipboard history toggle under Open at login">
+<img src="Resources/readme/feature-settings-dark.png" alt="The Notch Settings window with Panel and General cards: Music app, Widget and Open to menus, Open at login and Clipboard history">
 
 <p align="center">
-  Panel opacity and size · Music app · Widget · Open at login · Clipboard history
+  Panel opacity and size · Music app · Widget · Open to · Open at login · Clipboard history<br>
+  <b>Open to</b> picks the tab the panel opens on: the last one you used, even after a restart, or always Home, Files, Clipboard or Office.
 </p>
 
 <br>

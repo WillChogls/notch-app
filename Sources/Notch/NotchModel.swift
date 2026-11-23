@@ -12,10 +12,11 @@ final class NotchModel: ObservableObject {
     }
 
     @Published var state: State = .closed
-    @Published var tab: Tab = .home
-    /// Shelf tab: Files or Clipboard (OFF-24). Session only.
+    /// Saved as `lastTab` on every change, so Last used survives a relaunch (OFF-25).
+    @Published var tab: Tab = .home { didSet { saveLast() } }
+    /// Shelf tab: Files or Clipboard (OFF-24).
     enum ShelfMode { case files, clipboard }
-    @Published var shelfMode: ShelfMode = .files
+    @Published var shelfMode: ShelfMode = .files { didSet { saveLast() } }
     /// Size of the physical notch (or a fallback pill on Macs without one).
     @Published private(set) var notchSize = CGSize(width: 185, height: 32)
     @Published private(set) var hasNotch = true
@@ -41,6 +42,10 @@ final class NotchModel: ObservableObject {
     private var playingSub: AnyCancellable?
 
     init() {
+        // Read before anything can write it (observers don't run inside init).
+        let defaults = UserDefaults.standard
+        (tab, shelfMode) = OpenTab.restore(saved: defaults.string(forKey: OpenTab.lastKey),
+                                           clipboardOn: defaults.object(forKey: ClipboardHistory.defaultsKey) as? Bool ?? true)
         battery.onPlugIn = { [weak self] in self?.flashCharging() }
         // Capture the playing app's audio for the equalizer only while it plays; re-tap if the source changes.
         playingSub = player.$isPlaying.combineLatest(player.$source)
@@ -65,8 +70,21 @@ final class NotchModel: ObservableObject {
 
     func setDropTargeted(_ value: Bool) {
         dropTargeted = value
-        if value { tab = .shelf }
+        if value { tab = .shelf; shelfMode = .files }
         reevaluate()
+    }
+
+    private func saveLast() {
+        let value = OpenTab.saved(tab, shelfMode)
+        if UserDefaults.standard.string(forKey: OpenTab.lastKey) != value { UserDefaults.standard.set(value, forKey: OpenTab.lastKey) }
+    }
+
+    /// The "Open to" setting, applied as the panel opens (not after a drag, which keeps Shelf · Files).
+    private func applyOpenTab() {
+        let d = UserDefaults.standard
+        guard let place = OpenTab.apply(d.string(forKey: OpenTab.settingKey), clipboardOn: d.bool(forKey: ClipboardHistory.defaultsKey)) else { return }
+        if tab != place.tab { tab = place.tab }
+        if let mode = place.mode, shelfMode != mode { shelfMode = mode }
     }
 
     private func reevaluate() {
@@ -77,6 +95,7 @@ final class NotchModel: ObservableObject {
             try? await Task.sleep(for: delay)
             guard !Task.isCancelled, let self else { return }
             if wantsOpen, self.state == .closed {
+                if !self.dropTargeted { self.applyOpenTab() }   // same step as opening: no flash of the old tab
                 self.state = .open
                 NSHapticFeedbackManager.defaultPerformer.perform(.alignment, performanceTime: .now)
             } else if !wantsOpen {
