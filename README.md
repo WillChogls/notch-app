@@ -1,4 +1,4 @@
-<img src="Resources/readme/banner-dark.png" alt="Notch: your MacBook notch, made useful. The open panel shows now playing and the Office widget.">
+<a href="Resources/readme/notch-demo.mp4"><img src="Resources/readme/notch-demo.gif" alt="Animated 10 second demo: the closed notch wakes with album art and bars, springs open into the Home panel with now playing and the Office widget, flips to the Office tab, then to the file shelf and clipboard history, and ends on the Notch logo with the install command"></a>
 
 <p align="center">
   <img src="Resources/readme/badge-macos.svg" alt="macOS 14+">
@@ -16,10 +16,9 @@
   <a href="#features"><b>Features</b></a> ·
   <a href="#install"><b>Install</b></a> ·
   <a href="#permissions"><b>Permissions</b></a> ·
-  <a href="#settings"><b>Settings</b></a>
+  <a href="#settings"><b>Settings</b></a> ·
+  <a href="Resources/readme/notch-demo.mp4"><b>Watch with sound</b></a>
 </p>
-
-<img src="Resources/readme/closed-open-dark.png" alt="Side by side: the closed notch with album art and equalizer bars, and the same notch opened into the full panel">
 
 ## Features
 
@@ -72,8 +71,6 @@
 </p>
 
 <img src="Resources/readme/feature-clipboard-dark.gif" alt="Animated: the shelf flips from Files to Clipboard; text is copied with Command-C and slides into the strip as a new card; hovering the rich text card shows its X, and a click shows Copied and moves it to the front">
-
-<img src="Resources/readme/feature-clipboard-dark.png" alt="The shelf tab switched to Clipboard: five recent copies as cards (text, a link, an image, rich text and a PDF file) with a Clear button">
 
 <h3 align="center">↗️ One click to your apps</h3>
 <p align="center">
